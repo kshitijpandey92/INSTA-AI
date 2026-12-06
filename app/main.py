@@ -39,7 +39,7 @@ def create(body: CreateInput, x_gemini_api_key: str = Header(default="")) -> dic
 
 @app.get("/api/download/{filename}")
 async def download(filename: str):
-    if not re.fullmatch(r"[a-f0-9]{16}-reel\\.mp4", filename):
+    if not re.fullmatch(r"[a-f0-9]{16}-reel\.mp4", filename):
         raise HTTPException(400, "Invalid output name.")
     path = OUTPUTS / filename
     if not path.is_file():
