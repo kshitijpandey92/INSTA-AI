@@ -2,25 +2,22 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INSTA-AI Studio</title><link rel="stylesheet" href="/static/style.css"></head>
 <body>
-<header><div class="brand"><span>✦</span><div><b>INSTA-AI</b><small>CREATOR STUDIO</small></div></div><div class="status"><i></i> FREE-FIRST WORKSPACE</div></header>
+<header><div class="brand"><span>✦</span><div><b>INSTA-AI</b><small>AUTONOMOUS REELS STUDIO</small></div></div><div class="status"><i></i> TOPIC-TO-REEL</div></header>
 <main>
-<section class="hero"><div class="eyebrow">YOUR AI VIDEO DIRECTOR</div><h1>Make your next<br><em>Reel impossible to scroll past.</em></h1><p>Bring a clip. Describe the idea. Gemini plans the edit; FFmpeg renders it.</p></section>
-<div class="layout">
-<section class="panel"><div class="step">01 / YOUR FOOTAGE</div><h2>Upload a video</h2>
-<label class="drop" for="video"><strong id="filename">Drop a clip here or browse</strong><small>MP4, MOV, WebM · up to 300 MB</small></label><input id="video" type="file" accept="video/mp4,video/quicktime,video/webm,video/x-matroska" hidden>
-<p id="upload-status" class="muted">No clip uploaded.</p>
-<div class="step spaced">02 / CREATIVE DIRECTION</div><h2>Tell Gemini what to make</h2>
-<textarea id="brief" rows="5" placeholder="Example: A cinematic Dubai travel Reel with a powerful first-second hook, energetic pacing, and a clear ending."></textarea>
-<label class="field">Gemini API key <small>Only used for your request; never saved in this repository.</small><input id="key" type="password" autocomplete="off" placeholder="Google AI Studio API key"></label>
-<button id="plan" class="secondary" disabled>✦ Generate AI edit plan</button><p id="plan-status" class="muted"></p>
-</section>
-<section class="panel"><div class="step">03 / EDIT PLAN</div><h2>Your creative blueprint</h2><div id="plan-view" class="placeholder">Your edit plan will appear here after Gemini responds.</div>
-<div class="step spaced">04 / RENDER & EXPORT</div>
-<label class="field">Opening title<input id="overlay" maxlength="60" placeholder="Your opening headline"></label>
-<div class="two"><label class="field">Start seconds<input id="start" type="number" min="0" step=".1" value="0"></label><label class="field">End seconds (0 = full)<input id="end" type="number" min="0" step=".1" value="0"></label></div>
-<label class="field">Playback speed<select id="speed"><option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1" selected>1× Normal</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
-<button id="render" class="primary" disabled>Render my Reel ↗</button><p id="render-status" class="muted"></p><div id="download"></div>
+<section class="hero"><div class="eyebrow">YOUR AI PRODUCTION TEAM</div><h1>One topic in.<br><em>One finished Reel out.</em></h1><p>Give INSTA-AI a topic. Gemini writes and directs; AI narration and FFmpeg produce your vertical video.</p></section>
+<div class="layout single">
+<section class="panel">
+<div class="step">01 / YOUR IDEA</div><h2>What should your Reel be about?</h2>
+<textarea id="topic" rows="4" maxlength="500" placeholder="Example: 5 unbelievable facts about the ocean"></textarea>
+<label class="field">Gemini API key <small>Used for this request only. Never stored in the project.</small><input id="key" type="password" autocomplete="off" placeholder="Paste your Google AI Studio API key"></label>
+<button id="create" class="primary">✦ Create my Reel automatically</button>
+<p id="status" class="muted" aria-live="polite">Ready when you are. No footage upload or manual editing required.</p>
+<div id="result" hidden>
+<div class="step spaced">02 / YOUR AI-GENERATED REEL</div><h2 id="result-title"></h2><p id="hook" class="hook"></p>
+<div id="scenes" class="scenes"></div>
+<div class="step spaced">03 / CAPTION & HASHTAGS</div><div id="caption" class="caption"></div>
+<button id="copy-caption" class="secondary">Copy caption and hashtags</button><div id="download"></div>
+</div>
 </section></div>
-<section class="panel handoff"><div><div class="step">05 / CHATGPT CREATIVE PARTNER</div><h2>Work with ChatGPT (this conversation)</h2><p class="muted">Ask ChatGPT here for trend research, ideas, hooks, scripts, captions and feedback. Copy your project brief below. No paid ChatGPT API is used.</p></div><button id="copy" class="secondary">Copy project brief</button></section>
-<footer><b>Gemini + FFmpeg. No paid API.</b><span>Gemini free quota is subject to Google's limits. Instagram publishing is manual in this release.</span></footer>
+<footer><b>Gemini + Edge TTS + FFmpeg.</b><span>Generated visuals are motion-graphics cards, not downloaded stock footage. TTS and Gemini need internet access; free quotas and service availability may change. Instagram upload is manual.</span></footer>
 </main><script src="/static/app.js"></script></body></html>
