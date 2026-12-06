@@ -2,21 +2,55 @@
 
 A free-first Instagram Reels creator and editing workspace.
 
-## AI provider
-- **Gemini only** for the app's optional AI planning features. You supply a Google AI Studio API key; free quota and availability are controlled by Google and can change.
-- **ChatGPT assistance** happens in your ChatGPT conversation: use the project-brief handoff to ask for concepts, hooks, scripts, captions, and editing advice.
-- No paid API providers are included. This app does not call the ChatGPT website as an API, and it does not require an OpenAI API key.
+## Included in this first release
+- Browser-based video upload (MP4, MOV, M4V, WebM, MKV; 300 MB cap).
+- Gemini-generated edit plan: title, trim points, speed, opening overlay, caption, hashtags, and editing notes.
+- Review and adjust edit settings before rendering.
+- FFmpeg export as a 1080 × 1920 (9:16) MP4.
+- Copy a project brief into this ChatGPT conversation for creative direction.
+- Health endpoint at `/api/health`.
 
-## Free-first editing
-The intended editing engine is FFmpeg (open source). The app should let you upload a clip, describe the desired Reel, receive a Gemini edit plan, review the settings, render a vertical video, and download it.
+## AI provider: Gemini + ChatGPT here
+- **Gemini is the only external AI provider.** Supply a Google AI Studio API key in the browser. The app sends it in a request header; it is not saved in the repository or server filesystem.
+- **ChatGPT assistance** happens in your ChatGPT conversation. Use the project brief handoff for ideas, hooks, scripts, captions, and editing feedback.
+- No paid API providers are included. This app does not call the ChatGPT website as an API and does not require an OpenAI API key.
+
+Gemini's free quota, model availability, and eligibility are controlled by Google and may change. "Free-first" does not mean unlimited usage.
+
+## Run locally
+Requirements: Python 3.11+ and FFmpeg installed and available on PATH.
+
+~~~bash
+python -m venv .venv
+# Windows:
+.venv\\Scripts\\activate
+# macOS/Linux:
+source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+~~~
+
+Open http://127.0.0.1:8000.
+
+## Run in GitHub Codespaces
+The repository includes a Dev Container configuration that installs Python dependencies and FFmpeg when a Codespace is created or rebuilt.
+
+Start the server:
+
+~~~bash
+uvicorn app.main:app --host 0.0.0.0 --port 8000
+~~~
+
+Open port 8000 from the Codespaces Ports tab.
 
 ## Honest limitations
-Instagram's private trending feed is not available as a free public API. Trend research should use public sources and user-provided trend links rather than pretending to read private Instagram data.
-Automatic Instagram publishing requires Meta's official API, account eligibility, permissions, and setup. The first release should export the video and caption for manual publishing rather than automate browser login.
-Gemini free-tier limits are not guaranteed to be unlimited and may change.
+- This version edits one uploaded clip at a time. Multi-clip timelines, automated beat matching, stock-footage fetching, and voice generation are not implemented yet.
+- It does not scrape Instagram's private trend feed. Use public sources and trend links you provide.
+- It does not auto-publish to Instagram. Official Meta publishing requires eligible account setup, permissions, and API access. This version exports the video for manual upload.
+- FFmpeg must be available in the runtime for rendering.
 
-## Security
-Never commit API keys. Keep the Gemini key in session memory or a local environment secret. Do not expose an unauthenticated development server publicly. Treat uploaded media as temporary and delete it when no longer needed.
+## Security and privacy
+Never commit API keys. Do not expose an unauthenticated development server publicly. Uploads and renders are temporary files under `workspace/`; delete them when finished. Only upload media you have permission to use.
 
-## Development status
-This repository is being initialized. Features must be tested before being described as complete.
+## License
+MIT
