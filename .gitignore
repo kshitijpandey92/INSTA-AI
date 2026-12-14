@@ -1,6 +1,4 @@
-__pycache__/
-*.py[cod]
-.venv/
+node_modules/
+.wrangler/
+.dev.vars
 .env
-workspace/
-.DS_Store

@@ -1,0 +1,13 @@
+{
+  "name": "instanotify",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Transparent Instagram redirect with Gmail click notifications",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

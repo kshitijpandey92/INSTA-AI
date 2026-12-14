@@ -1,48 +1,50 @@
-# INSTA-AI Studio
+# InstaNotify
 
-A topic-first, free-first Instagram Reel production app.
+A transparent Instagram redirect page with click notifications. It does **not** collect Instagram passwords, cookies, session IDs, or login tokens.
 
-## Current workflow
+## What it does
+- Shows a clear notice that clicking the button sends a click event to the site owner.
+- Opens the official Instagram website.
+- Sends a Gmail notification with the click time and a random event ID.
+- Does not collect visitor IP addresses, account names, passwords, cookies, or session data.
 
-1. Enter a topic and provide your Google Gemini API key.
-2. Gemini creates a short-form script, hook, five scene concepts, caption, and hashtags.
-3. Edge TTS generates spoken narration.
-4. FFmpeg automatically renders a vertical 1080 × 1920 MP4 with scene cards and narration.
-5. Download the finished Reel and manually upload it to Instagram.
+## Requirements
+- Android Termux
+- Node.js and npm
+- A Cloudflare account
+- A Google account for Apps Script email delivery
 
-No footage upload or manual timeline editing is required for this workflow.
+## 1. Set up Gmail notifications
+1. Open https://script.google.com and create a new project.
+2. Replace the editor contents with `gmail-notifier.gs` from this repository.
+3. In **Project Settings → Script Properties**, add:
+   - `NOTIFY_TOKEN` = a long random secret you create
+   - `NOTIFY_TO` = `kshitijpandey92@gmail.com`
+4. Click **Deploy → New deployment → Web app**.
+5. Set **Execute as** to your account and access to **Anyone**.
+6. Deploy, authorize the requested Gmail permission, and copy the Web app URL.
 
-## Providers and costs
+## 2. Deploy from Termux
+Clone the repository, then run:
 
-- **Gemini** is the only external generative AI provider used for planning and writing.
-- **Edge TTS** generates narration through Microsoft's online text-to-speech service; it is not another LLM provider and requires internet access. Its availability and terms can change.
-- **FFmpeg** renders the video.
-- ChatGPT can help plan and improve the product in this conversation. The app does not call the ChatGPT website as an API and does not require an OpenAI API key.
-- Gemini free quota is controlled by Google and is not unlimited.
+```sh
+pkg update -y
+pkg install -y nodejs-lts git
+git clone https://github.com/kshitijpandey92/INSTA-AI.git
+cd INSTA-AI
+npm install
+npx wrangler login
+npx wrangler secret put MAIL_WEBHOOK_URL
+# Paste the Apps Script Web app URL when prompted
+npx wrangler secret put NOTIFY_TOKEN
+# Enter the exact same token used in Apps Script Script Properties
+npx wrangler deploy
+```
 
-## Visuals: current honest scope
+Wrangler prints your public `workers.dev` URL.
 
-This release creates animated-style scene cards with text and generated narration. It does not yet generate photorealistic AI images, download stock footage, add background music, or create complex motion graphics. Those are later upgrades; no fake footage or media sourcing is claimed.
+## 3. Test
+Open the URL, read the notice, and tap **Continue to Instagram**. The visitor is redirected to https://www.instagram.com/ and the configured Gmail inbox receives a click notification.
 
-## Run in GitHub Codespaces
-
-The Dev Container installs Python dependencies and FFmpeg when created or rebuilt.
-
-~~~bash
-python -m pip install -r requirements.txt
-python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
-~~~
-
-Open port 8000 in the Codespaces Ports tab.
-
-## Security
-
-The Gemini key is sent in a request header and is not written to repository files. Never paste API keys into source code or commit them. Generated work files are temporary under `workspace/` and are excluded from Git.
-
-## Instagram publishing
-
-This release exports a ready-to-upload MP4; it does not log into Instagram or publish automatically. Official publishing requires eligible Meta account setup and permissions.
-
-## License
-
-MIT
+## Privacy
+This project records only a click event timestamp and random event ID for the notification. Do not add session-cookie or password collection. Visitors should know that click notifications are sent.
